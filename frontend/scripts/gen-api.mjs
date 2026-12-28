@@ -1,4 +1,4 @@
-// Generates src/api/schema.d.ts from the backend's OpenAPI schema (AGENTS.md 7.2).
+// Generates src/api/schema.d.ts from the backend's OpenAPI schema (CONTRIBUTING.md 7.2).
 // Run from frontend/ with the backend's Python environment active: npm run gen:api
 // CI runs it and fails if the committed file is out of date.
 import { execFileSync } from 'node:child_process'

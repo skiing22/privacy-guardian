@@ -1,4 +1,4 @@
-"""Plain row objects returned by repositories (never ORM objects; AGENTS.md 13.1)."""
+"""Plain row objects returned by repositories (never ORM objects; CONTRIBUTING.md 13.1)."""
 
 import json
 from dataclasses import dataclass

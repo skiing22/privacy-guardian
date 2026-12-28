@@ -1,6 +1,6 @@
 # PRD: Privacy Guardian Agent v2
 
-> **Source of truth for the coding agent.** Where this PRD and older docs (SRS, ADRs) disagree, this PRD wins, once the decisions in section 13 are approved.
+> **Source of truth.** Where this PRD and older docs (SRS, ADRs) disagree, this PRD wins, once the decisions in section 13 are approved.
 >
 > **Labels used:** `[ASSUMPTION]` = believed true, not confirmed. `[DECISION NEEDED]` = needs owner approval before build (none open: D1 to D12 approved 2026-11-19). `Status` = state of the code on `main` at tag `v0.5.0`.
 

@@ -1,4 +1,4 @@
-"""Layer rules from AGENTS.md 3.1 / ARCHITECTURE 3.1, checked on import statements.
+"""Layer rules from CONTRIBUTING.md 3.1 / ARCHITECTURE 3.1, checked on import statements.
 
 Usage (from backend/):  python scripts/check_layers.py [app_dir]
 Exit code 1 and one line per violation if a rule is broken.
