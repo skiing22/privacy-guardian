@@ -12,6 +12,7 @@ worker, retention) done (P2 to P10). Web app in progress: see
 ## Documents
 | | |
 | --- | --- |
+| [Demo page](docs/site/index.html) | One page site: try a scan in the browser, how it works |
 | [PRD](docs/PRD.md) | What we build and why |
 | [DESIGN](docs/DESIGN.md) | How it looks and reads |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | How it is built |
