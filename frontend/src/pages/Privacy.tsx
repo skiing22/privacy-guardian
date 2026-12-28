@@ -90,6 +90,11 @@ export function Privacy() {
         <ul className="body-3 flex flex-col gap-2 list-disc pl-5">
           <li>You see your own scans. Nobody else can open them, admins included.</li>
           <li>
+            In the demo you get your own private account. It ends after 2 hours, and your files and
+            scans are deleted within 15 minutes of that. Encrypted values behind tokens go within a
+            day.
+          </li>
+          <li>
             An admin can show the real value behind one token at a time, and must give a reason.
             Every request is saved in the audit log, including refused ones.
           </li>

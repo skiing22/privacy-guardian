@@ -406,7 +406,7 @@ M7 ship      P19 eval set v2 ∥ (any time, 👤) ─► P20 deploy ─► P21 R
 | --- | --- |
 | P21.1 | README: what it is, architecture diagram, how the agent graph works, results (v2 numbers only), how to run, decision log link |
 | P21.2 | S0 landing per DESIGN 15: hero with the real S4 screenshot, sections, tagline reveal, FAQ, one action "Try the demo"; real figures only |
-| P21.3 | Demo account flow for visitors (a seeded `demo` user via `cli seed-demo`, PRD 14 compatible) |
+| P21.3 ✅ | Demo flow for visitors: a private 2 hour account per visitor instead of one shared `demo` user (ADR-0026) |
 
 - **Files:** `README.md`, `frontend/src/pages/Landing.tsx`, `features/landing/*`
 - **Prerequisites:** P19, P20

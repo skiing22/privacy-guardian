@@ -11,6 +11,7 @@ from app.storage.db import Database
 from app.storage.rows import (
     DECISION_COLUMNS,
     SCAN_COLUMNS,
+    VISITOR_DOMAIN,
     DecisionRow,
     FileRow,
     ScanRow,
@@ -56,6 +57,26 @@ class UserRepo:
     def count(self) -> int:
         with self.db.transaction() as c:
             return int(c.execute(text("SELECT count(*) FROM users")).scalar_one())
+
+    def visitor_count(self) -> int:
+        with self.db.transaction() as c:
+            return int(
+                c.execute(
+                    text("SELECT count(*) FROM users WHERE email LIKE '%' || :d"),
+                    {"d": VISITOR_DOMAIN},
+                ).scalar_one()
+            )
+
+    def delete_visitors(self, created_before: str) -> list[int]:
+        """Demo visitors whose time is over and whose scans are gone; sessions cascade."""
+        with self.db.transaction() as c:
+            rows = c.execute(
+                text("DELETE FROM users WHERE email LIKE '%' || :d AND created_at <= :b "
+                     "AND NOT EXISTS (SELECT 1 FROM scans s WHERE s.owner_id = users.id) "
+                     "RETURNING id"),
+                {"d": VISITOR_DOMAIN, "b": created_before},
+            ).all()  # fmt: skip
+        return [int(r[0]) for r in rows]
 
     def set_active(self, user_id: int, active: bool) -> None:
         with self.db.transaction() as c:

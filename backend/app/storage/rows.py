@@ -6,6 +6,9 @@ from typing import Any
 
 from app.storage.files import StoredFile
 
+# Demo visitors (ADR-0026). `.invalid` is reserved (RFC 2606): never a real address.
+VISITOR_DOMAIN = "@demo.invalid"
+
 
 @dataclass(frozen=True)
 class UserRow:
@@ -15,6 +18,10 @@ class UserRow:
     role: str
     is_active: bool
     created_at: str
+
+    @property
+    def is_visitor(self) -> bool:
+        return self.email.endswith(VISITOR_DOMAIN)
 
 
 @dataclass(frozen=True)

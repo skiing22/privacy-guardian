@@ -18,7 +18,7 @@ from app.services.errors import AppError
 from app.services.ratelimit import RateLimiter
 from app.storage.db import Database
 from app.storage.repos import SessionRepo, UserRepo
-from app.storage.rows import UserRow
+from app.storage.rows import VISITOR_DOMAIN, UserRow
 
 __all__ = ["AuthService", "Session", "UserRow", "check_password", "hash_password"]
 
@@ -27,6 +27,10 @@ LOGIN_FAILS = (5, 300.0)  # per email + IP; reaching it locks for LOCKOUT_S
 LOCKOUT_S = 60.0
 LOGIN_IP = (30, 300.0)  # per IP
 TOUCH_EVERY_S = 60
+# Demo visitors (ADR-0026): long enough to look around, short enough to keep little.
+VISITOR_LIFETIME = clock.timedelta(hours=2)
+VISITOR_STARTS = (5, 3600.0)  # per IP
+MAX_VISITORS = 100  # at once; protects the single worker and the disk
 
 
 def _prehash(password: str) -> bytes:
@@ -53,6 +57,11 @@ def _dummy_hash() -> str:
 
 def session_hash(token: str) -> bytes:
     return hashlib.sha256(token.encode()).digest()
+
+
+def visitor_ends(user: UserRow) -> str:
+    """When a demo visitor's account, session and scans all end."""
+    return clock.iso(clock.parse(user.created_at) + VISITOR_LIFETIME)
 
 
 @dataclass(frozen=True)
@@ -107,11 +116,26 @@ class AuthService:
                 self.limiter.add(lock_key)
             raise AppError("auth_failed")
         self.limiter.clear(fail_key)
-        self.logout(old_token)
+        return self._start_session(u, self.idle, old_token)
+
+    def start_demo(self, ip: str, old_token: str | None = None) -> Session:
+        """A new private account per visitor, so visitors never see each other's scans.
+        Nobody knows its password: the session cookie is the only way in."""
+        if self.users.visitor_count() >= MAX_VISITORS:
+            raise AppError("busy")
+        self.limiter.hit(f"demo-ip:{ip}", *VISITOR_STARTS)
+        email = f"visitor-{secrets.token_hex(8)}{VISITOR_DOMAIN}"
+        uid = self.create_user(email, secrets.token_urlsafe(32), "user")
+        u = self.users.by_id(uid)
+        assert u is not None
+        return self._start_session(u, VISITOR_LIFETIME, old_token)
+
+    def _start_session(self, u: UserRow, life: clock.timedelta, old: str | None) -> Session:
+        self.logout(old)
         token = secrets.token_urlsafe(32)
         now = clock.now()
-        self.sessions.create(session_hash(token), u.id, clock.iso(now), clock.iso(now + self.idle))
-        return Session(token, u, int(self.idle.total_seconds()))
+        self.sessions.create(session_hash(token), u.id, clock.iso(now), clock.iso(now + life))
+        return Session(token, u, int(life.total_seconds()))
 
     def current(self, token: str | None) -> UserRow:
         if not token:
@@ -128,7 +152,10 @@ class AuthService:
         if not user.is_active:
             raise AppError("auth_required")
         if (now - clock.parse(last_seen)).total_seconds() >= TOUCH_EVERY_S:
-            new_exp = min(clock.parse(created) + self.max, now + self.idle)
+            if user.is_visitor:
+                new_exp = clock.parse(expires)  # fixed end: activity never extends a demo
+            else:
+                new_exp = min(clock.parse(created) + self.max, now + self.idle)
             self.sessions.touch(h, clock.iso(now), clock.iso(new_exp))
         return user
 

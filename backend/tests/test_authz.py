@@ -16,8 +16,14 @@ from app.services.ratelimit import RateLimiter
 from tests.api_helpers import ORIGIN, PW, Api, api
 
 # login is public; logout is idempotent (API 4.3: 204 even with no session, so a stale tab
-# can always log out). Neither returns data.
-PUBLIC = {("POST", "/api/v1/auth/login"), ("POST", "/api/v1/auth/logout")}
+# can always log out). The demo is public by design and off by default (ADR-0026); starting
+# one makes a new, empty account. None of these returns data.
+PUBLIC = {
+    ("POST", "/api/v1/auth/login"),
+    ("POST", "/api/v1/auth/logout"),
+    ("GET", "/api/v1/auth/demo"),
+    ("POST", "/api/v1/auth/demo"),
+}
 ADMIN_ONLY_PREFIX = "/api/v1/admin/"
 REVEAL = ("POST", "/api/v1/admin/reveal")  # any user may call; non-admins refused + logged
 
@@ -39,7 +45,7 @@ def call(a: Api, method: str, path: str):  # type: ignore[no-untyped-def]
 def test_every_route_is_known_to_this_test(tmp_path: Path) -> None:
     with api(tmp_path) as a:
         routes = api_routes(a)
-    assert len(routes) == 18  # API.md: 19 endpoints, /health is outside /api/v1
+    assert len(routes) == 20  # API.md: 21 endpoints, /health is outside /api/v1
 
 
 def test_anonymous_gets_401_everywhere_but_login(tmp_path: Path) -> None:

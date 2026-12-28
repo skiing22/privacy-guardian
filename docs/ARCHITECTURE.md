@@ -335,7 +335,7 @@ Checked in API dependencies **and** again in services for anything sensitive.
 
 ### 9.2 Endpoints (MVP)
 
-> **API.md** is the full, current API contract (19 endpoints, formats, errors, limits) and wins over this summary.
+> **API.md** is the full, current API contract (21 endpoints, formats, errors, limits) and wins over this summary.
 
 | Method | Path | Role | Purpose | Status codes |
 | --- | --- | --- | --- | --- |
@@ -343,6 +343,7 @@ Checked in API dependencies **and** again in services for anything sensitive.
 | POST | `/auth/login` | public | Start session | 204, 401, 429 |
 | POST | `/auth/logout` | user | End session | 204 |
 | GET | `/auth/me` | user | Current user, role | 200, 401 |
+| GET, POST | `/auth/demo` | public | Is the demo on; start a private demo session (ADR-0026) | 200, 204, 404, 429, 503 |
 | POST | `/scans` | user | Upload file or text, start scan | 202, 413, 415, 422 |
 | GET | `/scans` | user | My scans (Needs review first, then newest) | 200 |
 | GET | `/scans/{id}` | owner | Status, step, round; review items when `needs_review`; risk when `done` | 200, 404 |
@@ -412,6 +413,7 @@ All settings come from environment variables (read once by `app/config.py`). `.e
 | `RETENTION_DAYS` | no | `7` | Documents, outputs, vault (D8) |
 | `MAX_UPLOAD_MB` | no | `10` | FR-01 |
 | `SESSION_IDLE_HOURS` / `SESSION_MAX_DAYS` | no | `8` / `7` | Section 8 |
+| `DEMO_ENABLED` | no | `false` | Public demo visitors (ADR-0026) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | no | — | Creates the first admin once, only if no users exist; remove after first start |
 | `PUBLIC_ORIGIN` | **prod** | `http://localhost:8000` | Used for the `Origin` check |
 | `LOG_LEVEL` | no | `INFO` | |
