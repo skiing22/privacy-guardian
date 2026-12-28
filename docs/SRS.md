@@ -74,7 +74,7 @@ A user uploads a file, watches the agents work live, reviews unsure items, and d
 
 The core is a LangGraph state graph, not a chain: detectors run in parallel, unsure items pause for a human, leaks loop back, and feedback becomes memory.
 
-The agent graph (11 nodes, 2 decisions, 1 loop) is drawn in `docs/ARCHITECTURE.md`.
+The agent graph as built is described in `docs/decisions/0018-graph-design.md`.
 
 The main path runs top to bottom. The left line is the leak loop; the right side is how human feedback updates the stored beliefs.
 
