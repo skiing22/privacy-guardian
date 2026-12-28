@@ -5,14 +5,14 @@ with a tamper-evident audit log. Built on a LangGraph agent graph with parallel 
 review pause, a leak-check loop, and learned sensitivity beliefs.
 
 ## Status
-Backend core (M0 to M4) done, tag `v0.5.0`. Web backend (database, auth, scan and admin API,
-worker, retention) done (P2 to P10). Web app in progress: see
-[`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md).
+Backend, web app and visitor demo are built and tested. Next: the public server (P20), see
+[`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) and the
+[deploy runbook](docs/runbooks/deploy.md).
 
 ## Documents
 | | |
 | --- | --- |
-| [Demo page](docs/site/index.html) | One page site: try a scan in the browser, how it works |
+| [Demo page](https://privacy-guardian-site.vercel.app/) | Try a scan in the browser, how it works (source: [`docs/site`](docs/site)) |
 | [PRD](docs/PRD.md) | What we build and why |
 | [DESIGN](docs/DESIGN.md) | How it looks and reads |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | How it is built |
