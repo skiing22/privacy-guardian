@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { Me } from '../../api/auth'
+import { formatStarted } from '../../lib/format'
 import { Button } from '../../ui/Button'
 import { useLogout } from './session'
 
@@ -59,8 +60,16 @@ export function UserMenu({ user }: { user: Me }) {
           className="absolute right-0 top-12 w-64 rounded-lg border border-rule bg-paper p-4 flex flex-col gap-3 shadow-dialog"
         >
           <div>
-            <p className="body-6 text-ink break-all">{user.email}</p>
-            <p className="caption-2 text-ink-muted">{user.role === 'admin' ? 'Admin' : 'User'}</p>
+            <p className="body-6 text-ink break-all">
+              {user.demo_ends_at ? 'Demo visitor' : user.email}
+            </p>
+            <p className="caption-2 text-ink-muted">
+              {user.demo_ends_at
+                ? `Deleted ${formatStarted(user.demo_ends_at)}`
+                : user.role === 'admin'
+                  ? 'Admin'
+                  : 'User'}
+            </p>
           </div>
           <Button
             variant="secondary"

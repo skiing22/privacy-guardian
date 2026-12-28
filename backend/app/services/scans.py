@@ -29,6 +29,7 @@ from app.parsers.validate import (
 )
 from app.policy.actions import Action
 from app.services import clock
+from app.services.auth import visitor_ends
 from app.services.container import Container
 from app.services.errors import MESSAGES, AppError
 from app.services.scan_runner import ScanFailedError, cfg, parse_original
@@ -39,6 +40,8 @@ from app.storage.worker_repo import WorkerRepo, running_count
 SCANS_PER_HOUR = (20, 3600.0)
 MAX_OPEN = 3
 CONTEXT_CHARS = 60
+VISITOR_MAX_CHARS = 5_000  # demo visitors (ADR-0026): keeps the shared queue short
+VISITOR_MAX_MB = 1
 OPEN = ("queued", "running", "needs_review")
 
 
@@ -92,6 +95,8 @@ class ScanService:
     def create(self, filename: str | None, data: bytes | None, text: str | None) -> ScanRow:
         if (data is None) == (text is None):
             raise AppError("empty_input")
+        if self.user.is_visitor:
+            self._check_visitor_size(data, text)
         try:
             if data is not None:
                 name = clean_filename(filename or "file")
@@ -109,14 +114,16 @@ class ScanService:
 
         scan_id = str(uuid.uuid4())
         now = clock.now()
-        exp = now + clock.timedelta(days=self.c.settings.retention_days)
+        exp = clock.iso(now + clock.timedelta(days=self.c.settings.retention_days))
+        if self.user.is_visitor:
+            exp = visitor_ends(self.user)
         try:
             stored = self.c.files.write(scan_id, "original", data)
         except OSError as e:
             raise AppError("storage_unavailable") from e
         try:
             with self.c.db.transaction():
-                self.repo.create(scan_id, name, fmt, clock.iso(now), clock.iso(exp))
+                self.repo.create(scan_id, name, fmt, clock.iso(now), exp)
                 WorkerRepo(self.c.db).put_file(scan_id, "original", "application/octet-stream",
                                                stored.size_bytes, stored.key_id, stored.nonce,
                                                clock.iso(now))  # fmt: skip
@@ -127,6 +134,13 @@ class ScanService:
         s = self.repo.get(scan_id)
         assert s is not None
         return s
+
+    def _check_visitor_size(self, data: bytes | None, text: str | None) -> None:
+        if text is not None and len(text) > VISITOR_MAX_CHARS:
+            msg = f"Text is too long for the demo (max {VISITOR_MAX_CHARS:,} characters)."
+            raise AppError("invalid_request", msg, "text")
+        if data is not None and len(data) > VISITOR_MAX_MB * 1024 * 1024:
+            raise AppError("file_too_large", field="file", mb=VISITOR_MAX_MB)
 
     # ---- 4.6 list ----
 

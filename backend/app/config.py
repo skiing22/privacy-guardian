@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     session_max_days: int = Field(7, ge=1, le=90)
     trusted_proxy_count: int = Field(0, ge=0, le=5)
 
+    demo_enabled: bool = False  # "Try the demo": short-lived visitor accounts (ADR-0026)
+
     admin_email: str | None = None
     admin_password: SecretStr | None = None
 

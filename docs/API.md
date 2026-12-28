@@ -17,7 +17,7 @@
 
 At runtime the app makes **no outbound network calls**. Documents and their contents never leave the server.
 
-**19 endpoints** exist: 1 health, 3 auth, 8 scan, 7 admin. Nothing is exposed that a screen in PRD section 8 does not use.
+**21 endpoints** exist: 1 health, 3 auth, 2 demo, 8 scan, 7 admin. Nothing is exposed that a screen in PRD section 8 does not use.
 
 ---
 
@@ -122,7 +122,8 @@ Every non-2xx response has this body:
 
 | Level | Rule | Enforced by |
 | --- | --- | --- |
-| Public | `/health`, `POST /auth/login` | Route config |
+| Public | `/health`, `POST /auth/login`, `GET` and `POST /auth/demo` | Route config |
+| Demo visitor | A normal `user` account that ends 2 hours after it starts (4.21, ADR-0026) | Same checks as User and Owner |
 | User | Valid session and `is_active = 1` | Auth dependency on the router |
 | Owner | Scan routes act only on scans where `owner_id` = current user; anything else returns **404** (never 403, so scan ids cannot be probed) | Storage layer: every scan query is scoped by owner (DATABASE 8) |
 | Admin | `role = 'admin'` for every `/admin/*` route | Router dependency **and** domain checks (reveal re-checks role and reason) |
@@ -156,6 +157,8 @@ All paths below are under `/api/v1` except `/health`.
 | 17 | GET | `/admin/audit` | admin | Audit events, newest first | S6 |
 | 18 | POST | `/admin/audit/verify` | admin | Verify the chain against the anchor | S6 |
 | 19 | POST | `/admin/audit/anchor` | admin | Save the current anchor | S6 |
+| 20 | GET | `/auth/demo` | public | Is the demo switched on | S1 |
+| 21 | POST | `/auth/demo` | public | Start a private demo session | S1 |
 
 The same app also serves the frontend's static files at `/*`; that is not part of the API.
 
@@ -193,8 +196,10 @@ While the model loads: `503` with `{ "status": "starting", "model_ready": false,
 
 `200`
 ```json
-{ "id": 12, "email": "rahul@example.com", "role": "user" }
+{ "id": 12, "email": "rahul@example.com", "role": "user", "demo_ends_at": null }
 ```
+`demo_ends_at`: for demo visitors, the time the account and its scans end; otherwise `null`.
+
 `401 auth_required` or `401 session_expired` otherwise; the frontend sends the user to `/login?next=…`.
 
 ### 4.5 `POST /scans`
@@ -446,6 +451,16 @@ No body. `200` whether or not tampering is found (the request succeeded; the res
 
 No body. `200 { "seq": 214, "mac_prefix": "c7cb09bfaec30f24", "saved_at": "…" }`. Writes `anchor_saved` to the audit log first, then anchors that newest record. Only a prefix of the MAC is returned; the full anchor stays server-side.
 
+### 4.20 `GET /auth/demo`
+
+`200 { "available": true }` when `DEMO_ENABLED=true`, else `false`. The login page shows "Try the demo" only when it is `true`.
+
+### 4.21 `POST /auth/demo`
+
+No body. Makes a new, empty `user` account for this visitor and starts its session: `204` + `Set-Cookie`. The account, session and scans all end 2 hours later; use never extends them. Answers in reviews change only this visitor's learning, never the shared beliefs. Visitor scans take at most 5,000 characters of text or a 1 MB file.
+
+Errors: `404 not_found` (demo off), `429 rate_limited`, `503 busy` (100 visitors at once).
+
 ---
 
 ## 5. Pagination, filtering and polling
@@ -488,6 +503,7 @@ In-memory counters in the single process (ARCHITECTURE 8.1). Exceeding a limit r
 | Login | email + client IP | 5 failed tries / 5 min, then 60 s lockout | Password guessing |
 | Login | client IP | 30 tries / 5 min | Spraying many emails |
 | New scans | user | 20 / hour and at most 3 open (`queued`/`running`/`needs_review`) | One worker; protects the queue |
+| Demo start | client IP | 5 / hour, and at most 100 visitors at once | One worker; protects the queue and the disk |
 | Reveal | admin user | 10 / hour | Limits damage of a stolen admin session; every attempt is audited anyway |
 | Everything else | session | 120 requests / min (status polling exempt while its scan is open) | General abuse |
 
@@ -551,6 +567,7 @@ Server-side only. **The frontend receives none:** it is built without secrets an
 | `RETENTION_DAYS` | no | `7` | Retention job |
 | `SESSION_IDLE_HOURS` / `SESSION_MAX_DAYS` | no | `8` / `7` | 3.1 |
 | `TRUSTED_PROXY_COUNT` | no | `0` | Client IP for rate limits |
+| `DEMO_ENABLED` | no | `false` | Public demo (4.20, 4.21, ADR-0026) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | no | none | First admin, once, if no users exist; remove after first start |
 | `LOG_LEVEL` | no | `INFO` | Logging |
 

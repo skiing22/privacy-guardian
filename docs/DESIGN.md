@@ -427,7 +427,7 @@ Rules: no sideways scrolling at 320 px; sheet text never below 16 px; every cont
 ## 12. Page layouts
 
 ### S1 Login
-Centred 360 px column on `desk`. "Privacy Guardian" (Heading 5), one line: "Find and hide personal data before you share a file." Form on a `paper` panel. Footer links (D11).
+Centred 360 px column on `desk`. "Privacy Guardian" (Heading 5), one line: "Find and hide personal data before you share a file." Form on a `paper` panel. When the server has the demo on, a second `paper` panel below it: "Try the demo", what happens to the data, and "Open demo" (secondary). Footer links (D11).
 
 ### S2 Scans
 ```
@@ -441,7 +441,7 @@ Scans                                                     [New scan]
 "Needs review" first, then newest first. Row opens S4. Empty: "No scans yet. Start your first scan." + New scan.
 
 ### S3 New scan
-One column, max 680 px. File drop, then "Or paste text" (textarea, Body 7, 10 rows). "Start scan" opens S4 at once.
+One column, max 680 px. File drop, then "Or paste text" (textarea, Body 7, 10 rows). "Start scan" opens S4 at once. Demo visitors also see an info banner (use invented data, when it is deleted) and three samples as secondary buttons that fill the text box.
 
 ### S4 Scan (D7: run, review and result on one page)
 

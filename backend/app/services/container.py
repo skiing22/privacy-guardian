@@ -21,7 +21,7 @@ from app.crypto.services import CryptoServices
 from app.detectors.types import Span
 from app.graph.build import Detector, GraphDeps, build_graph
 from app.graph.checkpoints import open_checkpointer
-from app.policy.beliefs import BeliefLearner
+from app.policy.beliefs import BeliefLearner, InMemoryBeliefStore
 from app.services import clock
 from app.services.auth import AuthService
 from app.services.ratelimit import RateLimiter
@@ -57,6 +57,8 @@ class Container:
     detectors: dict[str, Detector] | None = None
     model_ready: threading.Event = field(default_factory=threading.Event)
     model_version: str | None = None
+    # Demo visitors learn from their own answers only, never into the shared beliefs (ADR-0026).
+    visitor_beliefs: dict[int, InMemoryBeliefStore] = field(default_factory=dict)
     reader: Any = None  # graph used only to read checkpoints (status, review items)
 
     @classmethod
@@ -86,9 +88,15 @@ class Container:
     def crypto_for(self, actor: str) -> CryptoServices:
         return replace(self.crypto, actor=actor)
 
-    def graph_deps(self, **kw: Any) -> GraphDeps:
+    def learner_for(self, owner_id: int) -> BeliefLearner:
+        owner = self.auth.users.by_id(owner_id)
+        if owner is None or not owner.is_visitor:
+            return self.learner
+        return BeliefLearner(self.visitor_beliefs.setdefault(owner_id, InMemoryBeliefStore()))
+
+    def graph_deps(self, owner_id: int, **kw: Any) -> GraphDeps:
         assert self.detectors is not None, "model not ready"
-        return GraphDeps(detectors=self.detectors, learner=self.learner, **kw)
+        return GraphDeps(detectors=self.detectors, learner=self.learner_for(owner_id), **kw)
 
     def enqueue(self, scan_id: str, answers: list[dict[str, Any]] | None = None) -> None:
         self.jobs.put(Job(scan_id, answers))

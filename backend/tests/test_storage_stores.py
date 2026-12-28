@@ -28,6 +28,7 @@ from app.storage.worker_repo import WorkerRepo
 HASH60 = "$2b$12$" + "a" * 53
 NOW = "2026-11-19T10:00:00.000Z"
 LATER = "2026-11-26T10:00:00.000Z"
+FAR_FUTURE = "9999-01-01T00:00:00.000Z"  # vault rows are stamped with the real clock
 
 
 def ks(kid: str = "k1") -> KeySet:
@@ -193,11 +194,11 @@ def test_worker_finish_fail_and_vault_cleanup(db: Database) -> None:
     w.fail(sid2, "parse_failed", NOW)
     assert w.open_ids() == []
     # a vault row still used by a decision is kept; the unused one goes
-    assert w.delete_unused_vault(None, LATER) == 1
+    assert w.delete_unused_vault(None, FAR_FUTURE) == 1
     assert vault.get("PERSON_aaaaaa") is not None and vault.get("PERSON_bbbbbb") is None
     assert w.tokens_of(sid) == {"PERSON_aaaaaa"}
     w.delete_scan(sid)
-    assert w.delete_unused_vault({"PERSON_aaaaaa"}, LATER) == 1
+    assert w.delete_unused_vault({"PERSON_aaaaaa"}, FAR_FUTURE) == 1
     assert w.expired_ids(LATER) == [sid2]
 
 

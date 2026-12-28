@@ -7,10 +7,14 @@ import { routes } from '../app/routes'
 import { ToastProvider } from '../ui/Toast'
 
 type Reply = { status: number; body?: unknown }
+/** Every login screen asks this; the demo is off unless a test turns it on. */
+const DEMO_CHECK = 'GET /api/v1/auth/demo'
+const DEMO_OFF: Reply = { status: 200, body: { available: false } }
+
 type Handler = (init: RequestInit | undefined) => Reply
 
-export const USER = { id: 1, email: 'asha.rao@example.com', role: 'user' }
-export const ADMIN = { id: 2, email: 'boss@example.com', role: 'admin' }
+export const USER = { id: 1, email: 'asha.rao@example.com', role: 'user', demo_ends_at: null }
+export const ADMIN = { id: 2, email: 'boss@example.com', role: 'admin', demo_ends_at: null }
 export const err = (
   status: number,
   code: string,
@@ -27,7 +31,7 @@ export function fakeApi(handlers: Record<string, Handler | Reply>) {
   const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const key = `${init?.method ?? 'GET'} ${String(input)}`
     calls.push(key)
-    const h = handlers[key]
+    const h = handlers[key] ?? (key === DEMO_CHECK ? DEMO_OFF : undefined)
     if (!h) throw new Error(`unexpected request ${key}`)
     const r = typeof h === 'function' ? h(init) : h
     const body = r.body === undefined ? null : JSON.stringify(r.body)

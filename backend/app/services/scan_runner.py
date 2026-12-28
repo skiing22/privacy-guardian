@@ -101,6 +101,7 @@ class ScanRunner:
         rules = RuleRepo(self.c.db).all()
         policy = PolicyConfig(overrides={t: a for t, (a, _) in rules.items()})
         deps = self.c.graph_deps(
+            row.owner_id,
             policy=policy,
             crypto=self.c.crypto_for(f"user:{row.owner_id}"),
             audit_scan_completed=False,

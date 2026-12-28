@@ -46,6 +46,7 @@ def main() -> None:
         static_dir=ROOT / "frontend" / "dist",
         admin_email=os.environ["ADMIN_EMAIL"],
         admin_password=os.environ["ADMIN_PASSWORD"],
+        demo_enabled=True,
     )
     detectors = {"rules": RuleDetector(), "ner": FixedNer(), "context": ContextDetector()}
     uvicorn.run(

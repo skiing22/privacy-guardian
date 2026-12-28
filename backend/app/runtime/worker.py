@@ -2,7 +2,7 @@
 
 - model loader: loads the NER model once, then marks the app ready (/health 200)
 - scan worker: one scan at a time from the in-memory queue; waits for the model
-- retention: at startup, then every 24 hours
+- retention: at startup, then every 24 hours (every 15 minutes with the demo on)
 """
 
 import hashlib
@@ -23,6 +23,7 @@ from app.storage.worker_repo import WorkerRepo
 
 log = logging.getLogger("app.worker")
 RETENTION_EVERY_S = 24 * 3600.0
+DEMO_RETENTION_EVERY_S = 15 * 60.0  # demo visitors last 2 hours (ADR-0026)
 
 
 def model_version(path: str) -> str | None:
@@ -85,12 +86,13 @@ def worker_loop(c: Container, stop: threading.Event) -> None:
 
 
 def retention_loop(c: Container, stop: threading.Event) -> None:
+    every = DEMO_RETENTION_EVERY_S if c.settings.demo_enabled else RETENTION_EVERY_S
     while True:
         try:
             run_retention(c)
         except Exception as e:
             log.error("retention failed", extra={"error_code": type(e).__name__})
-        if stop.wait(RETENTION_EVERY_S):
+        if stop.wait(every):
             return
 
 

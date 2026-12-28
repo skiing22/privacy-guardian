@@ -6,6 +6,7 @@ import type { components } from './schema'
 import { api, ApiError } from './client'
 
 export type Me = components['schemas']['Me']
+export type Demo = components['schemas']['Demo']
 
 /** `ended` = we had a session and the server ended it (expired, logged out elsewhere). */
 export type Session = { user: Me | null; ended: boolean }
@@ -35,6 +36,14 @@ export function login(email: string, password: string): Promise<undefined> {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   })
+}
+
+export function fetchDemo(): Promise<Demo> {
+  return api<Demo>('/api/v1/auth/demo')
+}
+
+export function startDemo(): Promise<undefined> {
+  return api<undefined>('/api/v1/auth/demo', { method: 'POST' })
 }
 
 export function logout(): Promise<undefined> {

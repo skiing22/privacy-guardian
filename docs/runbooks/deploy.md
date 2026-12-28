@@ -13,6 +13,23 @@ data volume. Commands run on the VM in the repo folder unless they say otherwise
 | Domain | A DNS A record pointing at the VM's public IP | Open |
 | Off-server place for backups and the audit anchor (DATABASE 10.2, 11) | Two different places | Open |
 
+## Quick way: sections 1 to 3 with one script
+
+On a new Ubuntu 24.04 VM with ports 22, 80 and 443 open and `DOMAIN` pointing at it:
+
+```sh
+git clone https://github.com/skiing22/privacy-guardian && cd privacy-guardian
+sudo bash scripts/server-setup.sh
+```
+
+It asks for the settings below, makes the four keys on the server, builds, starts, and removes
+the admin password from `.env`. Then continue with section 4. Sections 1 to 3 are the same
+steps by hand.
+
+**Azure:** Ubuntu 24.04, size `B2als_v2` (4 GB) or another size with at least 2 GB. In the VM's
+public IP settings set a DNS name label; that gives a free `DOMAIN` such as
+`my-name.centralindia.cloudapp.azure.com`, and no domain has to be bought.
+
 ## 1. Prepare the VM (once)
 
 1. Firewall: allow inbound 22 (SSH, your IP only if you can), 80 and 443. Nothing else.
@@ -33,6 +50,7 @@ data volume. Commands run on the VM in the repo folder unless they say otherwise
 | `PG_TOKEN_KEY`, `PG_AUDIT_KEY`, `PG_VAULT_KEY`, `PG_STORAGE_KEY` | Four **different** new keys, each from `python3 -c "import secrets; print(secrets.token_hex(32))"`. Never the DEV keys (startup refuses them) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First admin; password 12+ characters. **Delete both lines after the first start** |
 | `MODEL_SOURCE`, `MODEL_REPO`, `MODEL_REVISION`, `MODEL_SHA256` | `hf`, the private model repo, its commit hash, the manifest hash (API 8.2) |
+| `DEMO_ENABLED` | `true` to let visitors try the app without an account (ADR-0026) |
 | Others | Leave the defaults (`RETENTION_DAYS=7`, `MAX_UPLOAD_MB=10`, …) unless the PRD changes |
 
 3. Copy the four keys into your password manager **now**. Without them, files, vault entries

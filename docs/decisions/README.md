@@ -29,5 +29,6 @@ One file per decision (ADR). Never delete an ADR; if a decision changes, add a n
 | [0023](0023-backend-implementation-choices.md) | Backend as built: SQL DDL + Core, strict encrypted checkpoints, output rebuilt from decisions, DOCX headers emptied | Proposed | 2026-11-19 |
 | [0024](0024-address-span-rule.md) | One address from street to city, PIN apart, label words trimmed (changes ADR-0013 merge) | Accepted | 2026-11-26 |
 | [0025](0025-https-caddy-on-vm.md) | HTTPS on the VM with Caddy in a production compose override | Proposed | 2026-11-26 |
+| [0026](0026-demo-visitors.md) | Demo: a private 2 hour account per visitor, off by default (replaces the shared `demo` user in P21.3) | Proposed | 2026-12-29 |
 
 Template: [template.md](template.md)

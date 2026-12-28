@@ -79,6 +79,11 @@ class Me(BaseModel):
     id: int
     email: str
     role: Literal["user", "admin"]
+    demo_ends_at: str | None = None  # demo visitors only: when everything is deleted
+
+
+class Demo(BaseModel):
+    available: bool
 
 
 class ScanAccepted(BaseModel):

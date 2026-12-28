@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { ApiError } from '../api/client'
 import { safeNext } from '../app/safeNext'
+import { DemoPanel } from '../features/auth/DemoPanel'
 import { useLogin, useSession } from '../features/auth/session'
 import { Banner } from '../ui/Banner'
 import { Button } from '../ui/Button'
@@ -44,7 +45,12 @@ export function Login() {
     document.title = 'Log in · Privacy Guardian'
   }, [])
 
-  if (session.data?.user) return <Navigate to={next} replace />
+  const user = session.data?.user
+  // A new demo visitor has no scans yet, so start where they can make one.
+  if (user) {
+    const to = user.demo_ends_at && !params.has('next') ? '/scans/new' : next
+    return <Navigate to={to} replace />
+  }
 
   function submit(e: FormEvent) {
     e.preventDefault()
@@ -115,6 +121,7 @@ export function Login() {
             Log in
           </Button>
         </form>
+        <DemoPanel />
         <p className="caption-2 text-ink-muted">No account yet? Ask your admin to create one.</p>
       </main>
       <footer className="mt-auto pt-8">

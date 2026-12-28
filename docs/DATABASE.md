@@ -451,10 +451,12 @@ SQLite has **no built-in row-level security**. The same effect is enforced in on
 
 ### 10.3 Daily retention job (runs in the app)
 
+With `DEMO_ENABLED=true` it runs every 15 minutes instead, because demo visitors last 2 hours (ADR-0026).
+
 In one transaction per step, in this order:
 1. Delete `scans` past `expires_at` (cascades to `scan_files` and `decisions`); remove their files.
 2. Delete `vault` rows whose token appears in no `decisions` row.
-3. Delete expired `sessions`.
+3. Delete expired `sessions`, and demo visitors (`users` ending in `@demo.invalid`) whose 2 hours are over and whose scans are gone.
 4. Remove files in `files/` with no `scan_files` row (leftovers from a crash).
 5. Delete checkpoint threads for scans that are finished or gone.
 6. Append one `retention` audit record with counts only.
