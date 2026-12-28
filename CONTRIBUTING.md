@@ -1,6 +1,6 @@
-# AGENTS.md: rules for coding agents
+# Contributing: rules for every change
 
-> Every coding agent (and human) working on Privacy Guardian Agent v2 follows these rules. They are short on purpose. When a rule and a request conflict, **stop and ask**; do not pick one silently.
+> Everyone working on Privacy Guardian Agent v2 follows these rules. They are short on purpose. When a rule and a request conflict, **stop and ask**; do not pick one silently.
 
 ---
 
@@ -26,7 +26,7 @@
 | Data model | `docs/DATABASE.md` | ARCHITECTURE section 7 |
 | API contract | `docs/API.md` | ARCHITECTURE section 9 |
 | Why a choice was made | `docs/decisions/` (ADRs) | — (explains, never overrides PRD) |
-| Agent rules | `AGENTS.md` (this file) | — |
+| Rules for changes | `CONTRIBUTING.md` (this file) | — |
 | Old spec | `docs/SRS.md` | nothing (superseded, kept for history) |
 
 ### 1.2 When documents disagree or are silent

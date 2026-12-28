@@ -1,6 +1,6 @@
 # Implementation plan: Privacy Guardian Agent v2
 
-> Built from PRD.md, DESIGN.md, ARCHITECTURE.md, DATABASE.md, API.md and AGENTS.md. No application code here.
+> Built from PRD.md, DESIGN.md, ARCHITECTURE.md, DATABASE.md, API.md and CONTRIBUTING.md. No application code here.
 >
 > **Starting point:** `main` at `v0.5.0`. Done and tested: detectors, NER, fusion, linking, risk, beliefs, utility policy, LangGraph graph with review interrupt and verifier loop, parsers and chunking, crypto (tokens, vault, audit chain), CLI. 125 tests, 96% coverage.
 >
@@ -12,8 +12,8 @@
 
 - **Phases are ordered by dependency.** A phase starts only when its prerequisites are merged with green CI.
 - **Tasks** are sized for one pull request each (roughly half a day to a day). Task ids (e.g. `P3.2`) go in branch names and commit messages, next to FR ids.
-- **Every phase ends** with: all AGENTS.md 9.3 checks green, docs updated (AGENTS.md 10), checklist ticked.
-- **Owner tasks** (marked 👤) need you, not the coding agent: approvals, accounts, writing the test set, uploading weights.
+- **Every phase ends** with: all CONTRIBUTING.md 9.3 checks green, docs updated (CONTRIBUTING.md 10), checklist ticked.
+- **Owner tasks** (marked 👤) need the owner: approvals, accounts, writing the test set, uploading weights.
 - Phases marked **∥** can run in parallel with the main line.
 
 ### Phase map
@@ -41,10 +41,10 @@ M7 ship      P19 eval set v2 ∥ (any time, 👤) ─► P20 deploy ─► P21 R
 | Task | Detail |
 | --- | --- |
 | P0.1 👤 | ✅ Done: D13 to D17 approved 2026-11-19 (ADR-0022) |
-| P0.2 | One docs pull request: `docs/PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `IMPLEMENTATION_PLAN.md`, `AGENTS.md` (repo root), ADR-0021 (D1–D12), ADR-0022 (D13–D17), SRS marked superseded, decisions README |
+| P0.2 | One docs pull request: `docs/PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `IMPLEMENTATION_PLAN.md`, `CONTRIBUTING.md` (repo root), ADR-0021 (D1–D12), ADR-0022 (D13–D17), SRS marked superseded, decisions README |
 | P0.3 | Replace the milestone checklist with this plan's phases |
 
-- **Files:** `docs/*`, `AGENTS.md`, `docs/decisions/0021-*.md`, `0022-*.md`
+- **Files:** `docs/*`, `CONTRIBUTING.md`, `docs/decisions/0021-*.md`, `0022-*.md`
 - **Prerequisites:** none
 - **DB/API changes:** none
 - **Tests:** CI still green (docs only)
@@ -59,7 +59,7 @@ M7 ship      P19 eval set v2 ∥ (any time, 👤) ─► P20 deploy ─► P21 R
 | P1.1 | Extend `config.py` with every runtime variable in API.md 10.1 (types, defaults, `prod` validation: no DEV keys, `PUBLIC_ORIGIN` required) |
 | P1.2 | Add the 4th key purpose `storage` (`PG_STORAGE_KEY`) to `KeyRing`, `.env.example`, ADR-0020 consequence note (D15) |
 | P1.3 | Structured JSON logging with `request_id`, `user_id`, `scan_id`; a log filter that drops known body fields; no document text ever |
-| P1.4 | CI: layer-import check (domain must not import api/services/storage/FastAPI/SQLAlchemy, AGENTS.md 3.1); core job runs without PyTorch |
+| P1.4 | CI: layer-import check (domain must not import api/services/storage/FastAPI/SQLAlchemy, CONTRIBUTING.md 3.1); core job runs without PyTorch |
 | P1.5 | `docker-compose.yml`: one service + `./data` volume; remove the Postgres service (D2) |
 
 - **Files:** `backend/app/config.py`, `app/crypto/keys.py`, `app/logging.py` (new), `.env.example`, `.github/workflows/ci.yml`, `docker-compose.yml`, `scripts/check_layers.py` (new)

@@ -1,7 +1,7 @@
 /*
  * Design tokens from docs/DESIGN.md. The ONLY place colours, fonts, radii and motion
  * values are defined. Tailwind's default palette is removed, so a colour that is not
- * listed here cannot be used by accident (AGENTS.md 5.2).
+ * listed here cannot be used by accident (CONTRIBUTING.md 5.2).
  */
 @theme {
   --color-*: initial;

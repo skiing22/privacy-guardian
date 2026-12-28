@@ -18,7 +18,7 @@ Backend, web app and visitor demo are built and tested. Next: the public server 
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | How it is built |
 | [DATABASE](docs/DATABASE.md) | Data model |
 | [API](docs/API.md) | API contract |
-| [AGENTS](AGENTS.md) | Rules for every change |
+| [CONTRIBUTING](CONTRIBUTING.md) | Rules for every change |
 | [Decisions](docs/decisions/) | Why each choice was made (ADRs) |
 
 ## Run with Docker
@@ -82,5 +82,5 @@ python -m app.cli audit verify
 ```
 
 ## Repo rules
-See [AGENTS.md](AGENTS.md). In short: branch per change, Conventional Commits with requirement ids
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: branch per change, Conventional Commits with requirement ids
 (`feat(graph): verifier loop (FR-21)`), green CI before merge, an ADR for every real decision.
