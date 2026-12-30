@@ -16,6 +16,7 @@ HTTP redirects to HTTPS, delete and log out work.
 | `INR 2,499` became `INR 2,GOV_ID_…` | Money after INR, Rs or ₹ lowers the model score |
 | `1800 123 4567` hidden as a government ID | Helpline numbers are not IDs |
 | Leak check cut two tokens: `ADDRESS_GOV_ID_…_…` | Spans are trimmed to the text outside tokens |
+| Helpline cut by the model: `Helpline 1800 PHONE_…` (found while recording the README demo) | A cut-off `1800 `/`1860 ` is joined back, so the number is a phone and stays visible |
 
 Fusion F1 with the saved model outputs: v1 0.975 before and after, v2 0.922 before, 0.928 after.
 v2 already guided earlier fixes, so 0.928 is **not** a held-out score; that stays 0.795.

@@ -106,3 +106,13 @@ def test_helpline_is_not_a_government_id() -> None:
     """Live app, 2026-12-30: "1800 123 4567" was hidden as a government ID."""
     t = "Helpline 1800 123 4567."
     assert fuse(t, [Span(9, 22, "1800 123 4567", T.GOV_ID, 0.71, "ner")], 0.35) == []
+
+
+def test_helpline_split_by_the_model_stays_visible() -> None:
+    """Live app, 2026-12-30: the model found only "425 1234" in "Helpline 1800 425 1234", so
+    the cleaned text read "1800 PHONE_…" and the business-number rule (FR-20b) never ran."""
+    t = "Helpline 1800 425 1234."
+    a = t.index("425")
+    assert fuse(t, [Span(a, a + 8, "425 1234", T.PHONE, 0.9, "ner")], 0.35) == [
+        Span(9, 22, "1800 425 1234", T.PHONE, 0.9, "ner")
+    ]

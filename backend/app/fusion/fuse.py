@@ -3,6 +3,7 @@
 Pipeline, each step a small pure function so it can be tested alone:
   clean     -> trim spaces/punctuation and a leading label word ("PIN 682016" -> "682016");
                drop keyword words ("Aadhaar") and masked values (XX4521)
+  helpline  -> pull a cut-off "1800 " back into a phone ("1800" | "425 1234"), FR-20b
   context   -> lower model scores for numbers after "OTP", "order", "room", ... (FR-08)
   threshold -> drop weak spans
   resolve   -> group overlapping spans; validated rules beat model guesses;
@@ -59,6 +60,22 @@ def _respan(text: str, s: Span, start: int, end: int, **changes: object) -> Span
 
 def family(t: PiiType) -> PiiType:
     return ID_FAMILY.get(t, t)
+
+
+# A toll-free prefix just before a number the model found: "1800 " | "425 1234".
+_HELPLINE_PREFIX = re.compile(r"(?<!\d)1[- ]?8[06]0[- ]$")
+
+
+def extend_helplines(text: str, spans: list[Span]) -> list[Span]:
+    """The model can drop the "1800" of a helpline; then the business-number rule never sees
+    it and the cleaned text reads "1800 PHONE_...". Join the prefix back and call it a phone."""
+    out: list[Span] = []
+    for s in spans:
+        m = _HELPLINE_PREFIX.search(text, max(0, s.start - 6), s.start)
+        if s.pii_type in (PiiType.PHONE, PiiType.GOV_ID) and m and m.end() == s.start:
+            s = _respan(text, s, m.start(), s.end, pii_type=PiiType.PHONE)
+        out.append(s)
+    return out
 
 
 # ---------- clean ----------
@@ -255,6 +272,7 @@ def expand_dates(text: str, spans: list[Span]) -> list[Span]:
 
 def fuse(text: str, spans: list[Span], threshold: float = THRESHOLD) -> list[Span]:
     s = clean(text, spans)
+    s = extend_helplines(text, s)
     s = apply_context(text, s)
     s = [x for x in s if x.score >= threshold]
     s = resolve(s)

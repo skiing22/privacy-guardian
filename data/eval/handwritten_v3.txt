@@ -1,0 +1,50 @@
+# Hand-written Indian test set v3. All data is FAKE.
+hey [[rohit|PERSON]], ghar pahunch gaya hu, call karna on [[+91 98765 12043|PHONE]].
+Can you send the notes to [[Sneha Das|PERSON]] at [[sneha.mock@demo.test|EMAIL]]? I'm in [[Nagpur|LOCATION]] rn.
+kal [[Asha|PERSON]] se milna hai, uska address [[Flat 7, Maple Residency, Park Street, Kolkata|ADDRESS]] hai.
+Bro, [[Kiran|PERSON]] ka new number [[09123456789|PHONE]] save kar le.
+Hi, this is [[Nikhil Rao|PERSON]], age [[24|AGE]], [[Male|GENDER]], from [[Mysuru|LOCATION]]. Please update my profile.
+[[Sikha|PERSON]] pls share the location, I'm near [[Indiranagar, Bengaluru|LOCATION]].
+Arey [[Faiz Ahmed|PERSON]], tera appointment [[Friday, 27 November 2026|DATE]] ko hai, don't forget.
+Please ask [[Maya|PERSON]] to email me at [[maya.sample@mockmail.test|EMAIL]] before leaving.
+Patient [[Ananya Bose|PERSON]], age [[29|AGE]], admitted on [[26 November 2026|DATE]] for observation.
+Blood report belongs to [[Sanjay Patil|PERSON]], [[M|GENDER]], phone [[+91 97654 32108|PHONE]].
+Follow-up visit scheduled for [[Leena Joseph|PERSON]] on [[Monday, 30 November 2026|DATE]], address [[21, Orchid Towers, Civil Lines, Nagpur|ADDRESS]].
+Patient [[Vivek Nanda|PERSON]], age [[51|AGE]], reported dizziness and nausea.
+Emergency contact: [[Pallavi Sen|PERSON]], [[+91 91234 56078|PHONE]], [[Female|GENDER]].
+The discharge papers for [[Tarun Mishra|PERSON]] were sent to [[tarun.fake@sample.test|EMAIL]].
+Medical history form: [[Rakesh Pillai|PERSON]], born [[12 January 1985|DATE]], residing in [[Kozhikode|LOCATION]].
+Patient [[Zoya Khan|PERSON]] has a review on [[Thursday, 3 December 2026|DATE]].
+Dear customer, your account was debited INR 750 on [[26 November 2026|DATE]]. Ref 739284.
+KYC details of [[Ajay Kulkarni|PERSON]]: PAN [[ABCPK1234D|PAN]], IFSC [[SBIN0001234|IFSC]].
+Your payment of INR 3,200 to [[Nandita Roy|PERSON]] was successful. Contact [[nandita.fake@demo.test|EMAIL]].
+Card payment of INR 599 completed using [[4532019876543215|CARD]].
+Account holder [[Suresh Reddy|PERSON]] updated mobile [[+91 90123 45678|PHONE]].
+NEFT beneficiary [[Priyanka Shah|PERSON]], IFSC [[ICIC0000456|IFSC]], account details updated.
+Dear HR, I'm [[Varun Malhotra|PERSON]], age [[26|AGE]], and my resume is attached for the analyst role.
+Application submitted by [[Ishita Paul|PERSON]], email [[ishita.cv@mockmail.test|EMAIL]], based in [[Bhubaneswar|LOCATION]].
+Hello placement office, [[Akash Verma|PERSON]] can be reached at [[09876543210|PHONE]].
+My passport number is [[N8723401|GOV_ID]], name [[Harish Menon|PERSON]], and I am applying for the internship.
+Student [[Megha Sinha|PERSON]], [[Female|GENDER]], DOB [[9 September 2003|DATE]], course registration updated.
+Deliver this to [[Flat 12, Cedar Heights, Baner Road, Pune|ADDRESS]], PIN [[411045|ADDRESS]].
+Parcel recipient [[Rohan Dey|PERSON]], address [[House 16, Lake Road, Salt Lake, Kolkata|ADDRESS]], PIN [[700091|ADDRESS]].
+Please courier the documents to [[No. 5, Krishna Villa, Temple Road, Aluva, Kerala|ADDRESS]], PIN [[683101|ADDRESS]].
+Form submitted by [[Sonal Jain|PERSON]], residing at [[3B, Silver Oak Apartments, Ring Road, Surat|ADDRESS]].
+Contact [[Rahul Bhat|PERSON]] at [[+91 99887 76655|PHONE]] for delivery to [[Chandigarh|LOCATION]].
+Your OTP is 672819. Order ID 458712093. Total INR 1,499.
+PNR 8745612390 confirmed. Train 12951 departs at 21:10. Seat 34.
+Room 302 booked. Reference 837465920184. Please carry the receipt.
+OTP 120987 for verification. Transaction amount INR 560. Order 59381742.
+Ticket 88410256 generated. Please report to room 108 at 10:45 AM.
+The weather is pleasant today. Reference number 384920175621. Amount INR 2,050.
+[[Rose|PERSON]] sent a message about the rose garden near [[Thiruvananthapuram|LOCATION]].
+[[Asha|PERSON]] asked me to bring some hope; asha means hope in a context like this.
+[[Sunny|PERSON]] said the sunny weather was perfect for the trip.
+Please coordinate between [[Devika Nair|PERSON]] and [[Pranav Das|PERSON]] for the meeting tomorrow.
+The delivery address is [[Flat 2, Palm Grove, near City Mall, MG Road, Kochi|ADDRESS]], PIN [[682016|ADDRESS]].
+My email is linked here: https://portal.example.test/profile?contact=[[user.fake@sample.test|EMAIL]]
+The Aadhaar submitted by [[Reema Kapoor|PERSON]] is [[482917364505|AADHAAR]].
+Applicant [[Madhav Rao|PERSON]] provided Aadhaar [[673829105482|AADHAAR]] and voter ID [[ABC9876543|GOV_ID]].
+Payment card [[5212345678901234|CARD]] was used for INR 1,100 on [[25 November 2026|DATE]].
+Please verify Aadhaar [[294617308252|AADHAAR]] before processing the request.
+The reference 287654321098 was entered in the form but could not be verified.
