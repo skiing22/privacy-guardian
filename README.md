@@ -5,7 +5,7 @@ with a tamper-evident audit log. Built on a LangGraph agent graph with parallel 
 review pause, a leak-check loop, and learned sensitivity beliefs.
 
 ## Status
-Backend, web app and visitor demo are built and tested. Next: the public server (P20), see
+Backend, web app and visitor demo are built, tested and deployed. See
 [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) and the
 [deploy runbook](docs/runbooks/deploy.md).
 
@@ -13,6 +13,7 @@ Backend, web app and visitor demo are built and tested. Next: the public server 
 | | |
 | --- | --- |
 | [Demo page](https://privacy-guardian-site.vercel.app/) | Try a scan in the browser, how it works (source: [`docs/site`](docs/site)) |
+| [Full app](https://privacy-guardian-shubham.indonesiacentral.cloudapp.azure.com/login) | The real app with the trained model. Choose "Open demo", no account needed |
 | [PRD](docs/PRD.md) | What we build and why |
 | [DESIGN](docs/DESIGN.md) | How it looks and reads |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | How it is built |
