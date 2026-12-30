@@ -55,7 +55,7 @@ if [ -f .env ]; then
 else
   say "Settings"
   ask DOMAIN "Web address, without https://" '^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
-  ask ADMIN_EMAIL "Your admin email" '^[^[:space:]@\047]+@[^[:space:]@\047]+\.[^[:space:]@\047]+$'
+  ask ADMIN_EMAIL "Your admin email" "^[^[:space:]@']+@[^[:space:]@']+\\.[^[:space:]@']+\$"
   ask_hidden ADMIN_PASSWORD "Admin password" "^[^']{12,128}\$" "Use 12 to 128 characters, without a single quote."
   ask MODEL_REPO "Hugging Face model repo" '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$' "bohr2222/privacy-guardian-ner"
   ask MODEL_REVISION "Model commit (40 characters)" '^[0-9a-f]{40}$'
