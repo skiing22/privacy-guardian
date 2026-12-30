@@ -1,0 +1,49 @@
+{"text": "hey rohit, ghar pahunch gaya hu, call karna on +91 98765 12043.", "spans": [[47, 62, "PHONE", 0.9998]]}
+{"text": "Can you send the notes to Sneha Das at sneha.mock@demo.test? I'm in Nagpur rn.", "spans": [[26, 35, "PERSON", 0.9979], [68, 74, "LOCATION", 0.9966]]}
+{"text": "kal Asha se milna hai, uska address Flat 7, Maple Residency, Park Street, Kolkata hai.", "spans": [[36, 42, "ADDRESS", 0.97], [44, 59, "LOCATION", 0.9979], [61, 72, "ADDRESS", 0.9956], [74, 81, "LOCATION", 0.9957]]}
+{"text": "Bro, Kiran ka new number 09123456789 save kar le.", "spans": [[0, 3, "PERSON", 0.8193], [25, 36, "GOV_ID", 0.9319]]}
+{"text": "Hi, this is Nikhil Rao, age 24, Male, from Mysuru. Please update my profile.", "spans": [[12, 22, "PERSON", 0.9981], [28, 30, "AGE", 0.9981], [32, 36, "GENDER", 0.9988], [43, 49, "LOCATION", 0.9982]]}
+{"text": "Sikha pls share the location, I'm near Indiranagar, Bengaluru.", "spans": [[39, 50, "LOCATION", 0.9925], [52, 61, "LOCATION", 0.8386]]}
+{"text": "Arey Faiz Ahmed, tera appointment Friday, 27 November 2026 ko hai, don't forget.", "spans": [[0, 15, "PERSON", 0.9866], [42, 58, "DATE", 0.9964]]}
+{"text": "Please ask Maya to email me at maya.sample@mockmail.test before leaving.", "spans": [[11, 15, "PERSON", 0.9986], [31, 36, "EMAIL", 0.8206], [42, 52, "EMAIL", 0.8555]]}
+{"text": "Patient Ananya Bose, age 29, admitted on 26 November 2026 for observation.", "spans": [[8, 19, "PERSON", 0.9828], [25, 27, "AGE", 0.9988], [41, 57, "DATE", 0.9991]]}
+{"text": "Blood report belongs to Sanjay Patil, M, phone +91 97654 32108.", "spans": [[24, 36, "PERSON", 0.9983], [38, 39, "GENDER", 0.9871], [47, 62, "PHONE", 0.9997]]}
+{"text": "Follow-up visit scheduled for Leena Joseph on Monday, 30 November 2026, address 21, Orchid Towers, Civil Lines, Nagpur.", "spans": [[30, 42, "PERSON", 0.9992], [54, 70, "DATE", 0.9992], [80, 82, "ADDRESS", 0.7838], [84, 97, "ADDRESS", 0.647], [99, 110, "ADDRESS", 0.6653], [112, 118, "LOCATION", 0.9977]]}
+{"text": "Patient Vivek Nanda, age 51, reported dizziness and nausea.", "spans": [[0, 7, "PERSON", 0.5509], [8, 19, "PERSON", 0.9678], [25, 27, "AGE", 0.9982]]}
+{"text": "Emergency contact: Pallavi Sen, +91 91234 56078, Female.", "spans": [[19, 30, "PERSON", 0.9988], [32, 47, "PHONE", 0.9998], [49, 55, "GENDER", 0.999]]}
+{"text": "The discharge papers for Tarun Mishra were sent to tarun.fake@sample.test.", "spans": [[25, 37, "PERSON", 0.9909]]}
+{"text": "Medical history form: Rakesh Pillai, born 12 January 1985, residing in Kozhikode.", "spans": [[22, 35, "PERSON", 0.9995], [42, 57, "DATE", 0.9979], [71, 80, "LOCATION", 0.9994]]}
+{"text": "Patient Zoya Khan has a review on Thursday, 3 December 2026.", "spans": [[8, 17, "PERSON", 0.969], [44, 59, "DATE", 0.9986]]}
+{"text": "Dear customer, your account was debited INR 750 on 26 November 2026. Ref 739284.", "spans": [[40, 43, "ADDRESS", 0.9231], [44, 47, "GOV_ID", 0.6362], [51, 67, "DATE", 0.9993], [73, 79, "GOV_ID", 0.9419]]}
+{"text": "KYC details of Ajay Kulkarni: PAN ABCPK1234D, IFSC SBIN0001234.", "spans": [[15, 28, "PERSON", 0.9989], [34, 44, "GOV_ID", 0.9966], [51, 62, "GOV_ID", 0.998]]}
+{"text": "Your payment of INR 3,200 to Nandita Roy was successful. Contact nandita.fake@demo.test.", "spans": [[29, 40, "PERSON", 0.9967], [65, 72, "EMAIL", 0.6728]]}
+{"text": "Card payment of INR 599 completed using 4532019876543215.", "spans": [[40, 56, "CARD", 0.9916]]}
+{"text": "Account holder Suresh Reddy updated mobile +91 90123 45678.", "spans": [[15, 27, "PERSON", 0.9756], [43, 58, "PHONE", 0.9997]]}
+{"text": "NEFT beneficiary Priyanka Shah, IFSC ICIC0000456, account details updated.", "spans": [[17, 30, "PERSON", 0.9986], [37, 48, "GOV_ID", 0.991]]}
+{"text": "Dear HR, I'm Varun Malhotra, age 26, and my resume is attached for the analyst role.", "spans": [[13, 27, "PERSON", 0.9994], [33, 35, "AGE", 0.9984]]}
+{"text": "Application submitted by Ishita Paul, email ishita.cv@mockmail.test, based in Bhubaneswar.", "spans": [[25, 36, "PERSON", 0.999], [50, 63, "EMAIL", 0.9819], [78, 89, "LOCATION", 0.9991]]}
+{"text": "Hello placement office, Akash Verma can be reached at 09876543210.", "spans": [[24, 35, "PERSON", 0.9993], [54, 65, "GOV_ID", 0.7094]]}
+{"text": "My passport number is N8723401, name Harish Menon, and I am applying for the internship.", "spans": [[22, 30, "GOV_ID", 0.9995], [37, 49, "PERSON", 0.9995]]}
+{"text": "Student Megha Sinha, Female, DOB 9 September 2003, course registration updated.", "spans": [[8, 19, "PERSON", 0.9993], [21, 27, "GENDER", 0.9989], [33, 49, "DATE", 0.9966]]}
+{"text": "Deliver this to Flat 12, Cedar Heights, Baner Road, Pune, PIN 411045.", "spans": [[16, 23, "ADDRESS", 0.9893], [25, 38, "LOCATION", 0.8648], [40, 50, "ADDRESS", 0.9359], [52, 56, "LOCATION", 0.9991], [62, 68, "ADDRESS", 0.6316]]}
+{"text": "Parcel recipient Rohan Dey, address House 16, Lake Road, Salt Lake, Kolkata, PIN 700091.", "spans": [[17, 26, "PERSON", 0.9936], [42, 55, "ADDRESS", 0.9749], [57, 66, "LOCATION", 0.9992], [68, 75, "LOCATION", 0.91], [81, 87, "ADDRESS", 0.6907]]}
+{"text": "Please courier the documents to No. 5, Krishna Villa, Temple Road, Aluva, Kerala, PIN 683101.", "spans": [[32, 34, "ADDRESS", 0.8103], [36, 37, "ADDRESS", 0.5014], [39, 65, "ADDRESS", 0.7247], [67, 72, "LOCATION", 0.9993], [74, 80, "LOCATION", 0.5194], [86, 92, "ADDRESS", 0.5709]]}
+{"text": "Form submitted by Sonal Jain, residing at 3B, Silver Oak Apartments, Ring Road, Surat.", "spans": [[18, 28, "PERSON", 0.995], [42, 56, "ADDRESS", 0.8636], [69, 78, "ADDRESS", 0.9753], [80, 85, "LOCATION", 0.9952]]}
+{"text": "Contact Rahul Bhat at +91 99887 76655 for delivery to Chandigarh.", "spans": [[8, 18, "PERSON", 0.9918], [22, 37, "PHONE", 0.9998], [54, 64, "LOCATION", 0.9991]]}
+{"text": "Your OTP is 672819. Order ID 458712093. Total INR 1,499.", "spans": [[12, 18, "GOV_ID", 0.6758], [29, 38, "GOV_ID", 0.9991], [52, 55, "ADDRESS", 0.3522]]}
+{"text": "PNR 8745612390 confirmed. Train 12951 departs at 21:10. Seat 34.", "spans": [[4, 14, "GOV_ID", 0.9982], [32, 37, "ADDRESS", 0.6209], [61, 63, "ADDRESS", 0.3681]]}
+{"text": "Room 302 booked. Reference 837465920184. Please carry the receipt.", "spans": [[5, 8, "ADDRESS", 0.9398], [27, 39, "GOV_ID", 0.9859]]}
+{"text": "OTP 120987 for verification. Transaction amount INR 560. Order 59381742.", "spans": [[4, 10, "GOV_ID", 0.7526], [52, 55, "GOV_ID", 0.6082], [63, 71, "GOV_ID", 0.9955]]}
+{"text": "Ticket 88410256 generated. Please report to room 108 at 10:45 AM.", "spans": [[7, 15, "GOV_ID", 0.9713], [49, 52, "ADDRESS", 0.8863]]}
+{"text": "The weather is pleasant today. Reference number 384920175621. Amount INR 2,050.", "spans": [[48, 60, "GOV_ID", 0.9492], [69, 78, "ADDRESS", 0.9467]]}
+{"text": "Rose sent a message about the rose garden near Thiruvananthapuram.", "spans": [[0, 4, "PERSON", 0.9885], [47, 65, "LOCATION", 0.9978]]}
+{"text": "Asha asked me to bring some hope; asha means hope in a context like this.", "spans": [[0, 4, "PERSON", 0.9487]]}
+{"text": "Sunny said the sunny weather was perfect for the trip.", "spans": [[0, 5, "PERSON", 0.9973]]}
+{"text": "Please coordinate between Devika Nair and Pranav Das for the meeting tomorrow.", "spans": [[26, 37, "PERSON", 0.9984], [42, 52, "PERSON", 0.9961]]}
+{"text": "The delivery address is Flat 2, Palm Grove, near City Mall, MG Road, Kochi, PIN 682016.", "spans": [[24, 30, "ADDRESS", 0.9903], [32, 42, "LOCATION", 0.9988], [49, 58, "ADDRESS", 0.9164], [60, 67, "ADDRESS", 0.9363], [69, 74, "LOCATION", 0.9984], [76, 86, "ADDRESS", 0.7226]]}
+{"text": "My email is linked here: https://portal.example.test/profile?contact=user.fake@sample.test", "spans": []}
+{"text": "The Aadhaar submitted by Reema Kapoor is 482917364505.", "spans": [[25, 37, "PERSON", 0.9976], [41, 53, "GOV_ID", 0.9437]]}
+{"text": "Applicant Madhav Rao provided Aadhaar 673829105482 and voter ID ABC9876543.", "spans": [[10, 20, "PERSON", 0.8785], [38, 50, "GOV_ID", 0.878], [64, 74, "GOV_ID", 0.9992]]}
+{"text": "Payment card 5212345678901234 was used for INR 1,100 on 25 November 2026.", "spans": [[13, 29, "CARD", 0.9813], [43, 46, "ADDRESS", 0.4965], [56, 72, "DATE", 0.9992]]}
+{"text": "Please verify Aadhaar 294617308252 before processing the request.", "spans": [[22, 34, "GOV_ID", 0.9533]]}
+{"text": "The reference 287654321098 was entered in the form but could not be verified.", "spans": [[14, 26, "GOV_ID", 0.9976]]}

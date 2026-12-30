@@ -1,0 +1,29 @@
+name: Live app
+# Checks the deployed app every 6 hours. A failed run turns the README badge red and GitHub
+# emails the repo owner, so a stopped VM or expired credit is noticed before a visitor does.
+# GitHub pauses scheduled runs after 60 days without a commit; re-enable it on the Actions tab.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      APP_URL: ${{ vars.APP_URL || 'https://privacy-guardian-shubham.indonesiacentral.cloudapp.azure.com' }}
+    steps:
+      - name: App answers and the model is loaded
+        run: |
+          for i in 1 2 3; do
+            body=$(curl -fsS --max-time 20 "$APP_URL/health") && break
+            sleep 30
+          done
+          echo "$body"
+          echo "$body" | grep -q '"status":"ok"'
+          echo "$body" | grep -q '"model_ready":true'
+      - name: Demo sign-in is on
+        run: curl -fsS --max-time 20 "$APP_URL/api/v1/auth/demo" | grep -q '"available":true'

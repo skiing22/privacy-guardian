@@ -380,6 +380,7 @@ M7 ship      P19 eval set v2 ∥ (any time, 👤) ─► P20 deploy ─► P21 R
 - **Files:** `data/eval/handwritten_v2.txt`, `data/eval/ner_cache_v2.jsonl`, `docs/results/handwritten-v2.md`
 - **Done when:** the v2 F1 is recorded; PRD success criterion 2 checked (F1 ≥ 0.90, checksum-type precision 1.0)
 - **Result:** held-out F1 **0.795** (target not met), checksum-type precision 1.0. Address fix (ADR-0024, owner approved) gives 0.922 on the now-seen v2; a new set v3 is needed to quote it.
+- **v3 (2026-11-26):** held-out F1 **0.865** on 49 texts with the ADR-0024 code (`docs/results/handwritten-v3.md`); checksum-type precision 1.0. This is the number to quote.
 
 ### P20. Deployment
 

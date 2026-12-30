@@ -1,19 +1,57 @@
 # Privacy Guardian Agent v2
 
-Finds personal data in text and files, decides what to do with each item, and returns a safe copy
-with a tamper-evident audit log. Built on a LangGraph agent graph with parallel detectors, a human
-review pause, a leak-check loop, and learned sensitivity beliefs.
+[![CI](https://github.com/skiing22/privacy-guardian/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/skiing22/privacy-guardian/actions/workflows/ci.yml)
+[![Live app](https://github.com/skiing22/privacy-guardian/actions/workflows/uptime.yml/badge.svg)](https://github.com/skiing22/privacy-guardian/actions/workflows/uptime.yml)
 
-## Status
-Backend, web app and visitor demo are built, tested and deployed. See
-[`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) and the
-[deploy runbook](docs/runbooks/deploy.md).
+Finds personal data in Indian text and files (Aadhaar, PAN, phone numbers, names, addresses),
+decides what to do with each item, and returns a safe copy with a tamper-evident audit log.
+
+**[Try it live](https://privacy-guardian-shubham.indonesiacentral.cloudapp.azure.com/login)**:
+choose **Open demo**. No sign-up; your scans are deleted after 2 hours. Use invented data only.
+
+![Paste a hospital note, answer one question, get a cleaned copy](docs/media/demo.gif)
+
+## Results
+
+| | |
+| --- | --- |
+| Accuracy (span F1) | **0.865** on a held-out, hand-written Indian test set (49 texts, 92 items), scored once ([v3 results](docs/results/handwritten-v3.md)) |
+| Checksum IDs (Aadhaar, PAN, card) | Precision **1.0**: a number that fails its checksum is never reported as one |
+| Speed | 0.5 to 1.4 s per scan on the live server (CPU only) |
+| Tests | 400+ automated: 311 backend (96% coverage), 86 frontend, 13 browser journeys with accessibility checks, all in CI |
+
+## How it works
+
+- **Detect:** regex rules with Verhoeff and Luhn checksums, plus a fine-tuned DistilBERT NER model,
+  combined by source-aware span fusion (a passed checksum beats a model guess).
+- **Decide:** a LangGraph agent picks keep, generalize (`34` to `30-34`), mask, token or redact per
+  item; pauses for a human when unsure; re-checks its own output for leaks (up to 3 rounds);
+  learns from review answers; resumes after a crash from encrypted checkpoints.
+- **Protect:** HMAC-SHA256 tokens (same value, same token, in every file); originals in an
+  AES-256-GCM vault that only an admin can open, with a reason; every action in an HMAC hash-chained
+  audit log, so any edit is caught.
+- **Stack:** Python, FastAPI, LangGraph, PyTorch, SQLite, React + TypeScript, Docker, Caddy (HTTPS),
+  Azure VM, GitHub Actions.
+
+![Original and cleaned text side by side, with the risk level and each item's reason](docs/media/compare.png)
+
+| Admin: show a real value (reason required, logged first) | Admin: an edited audit record is caught |
+| --- | --- |
+| ![A real value shown with its token, logged as record 2](docs/media/reveal.png) | ![Verify log flags record 1 as changed after it was saved](docs/media/audit-tampered.png) |
+
+## Limits
+
+- Names in casual Hinglish chat (`kal asha se milna`) and in Devanagari are often missed: the model
+  was trained on English text. These were the only real leaks in the test set.
+- Some harmless numbers (reference numbers, PNRs) are hidden as IDs: safe, but over-cautious.
+- Company names are not detected (no training data for organisations).
+- One server and one worker (SQLite): built for a team, not for heavy traffic.
 
 ## Documents
 | | |
 | --- | --- |
-| [Demo page](https://privacy-guardian-site.vercel.app/) | Try a scan in the browser, how it works (source: [`docs/site`](docs/site)) |
-| [Full app](https://privacy-guardian-shubham.indonesiacentral.cloudapp.azure.com/login) | The real app with the trained model. Choose "Open demo", no account needed |
+| [Project page](https://privacy-guardian-site.vercel.app/) | Short overview with a small in-browser sample (source: [`docs/site`](docs/site)) |
+| [Results](docs/results/) | Accuracy, QA and live checks, with data sets and limits |
 | [PRD](docs/PRD.md) | What we build and why |
 | [DESIGN](docs/DESIGN.md) | How it looks and reads |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | How it is built |
