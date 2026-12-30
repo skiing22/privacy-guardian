@@ -22,7 +22,8 @@ describe('demo', () => {
     expect(screen.queryByRole('button', { name: 'Open demo' })).toBeNull()
   })
 
-  it('opens on the new scan page with a sample ready to use', async () => {
+  // '/' is what the plain address of the app sends (live app, 2026-12-30)
+  it.each(['/login', '/login?next=%2F'])('opens on the new scan page from %s', async (path) => {
     let started = false
     fakeApi({
       [ME]: () => (started ? visitor : anon),
@@ -32,7 +33,7 @@ describe('demo', () => {
         return { status: 204 }
       },
     })
-    const { router } = renderAt('/login')
+    const { router } = renderAt(path)
     fireEvent.click(await screen.findByRole('button', { name: 'Open demo' }))
     await screen.findByRole('heading', { name: 'New scan' })
     expect(router.state.location.pathname).toBe('/scans/new')

@@ -20,7 +20,7 @@ test('a visitor scans a sample; the next visitor sees nothing of it', async ({ p
   expect(cleaned).not.toContain('4111 1111 1111 1111')
 
   const other = await (await browser.newContext()).newPage()
-  await other.goto('/login')
+  await other.goto('/')
   await other.getByRole('button', { name: 'Open demo' }).click()
   await other.waitForURL('**/scans/new')
   await other.goto(url)

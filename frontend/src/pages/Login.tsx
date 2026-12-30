@@ -48,7 +48,7 @@ export function Login() {
   const user = session.data?.user
   // A new demo visitor has no scans yet, so start where they can make one.
   if (user) {
-    const to = user.demo_ends_at && !params.has('next') ? '/scans/new' : next
+    const to = user.demo_ends_at && (next === '/' || next === '/scans') ? '/scans/new' : next
     return <Navigate to={to} replace />
   }
 
