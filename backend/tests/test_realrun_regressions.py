@@ -67,3 +67,42 @@ def test_final_risk_covers_whole_document_not_last_round() -> None:
     res = result_of(start_scan(build_graph(deps), "Ask Anil, male, today", "r2"))
     assert res.rounds == 2
     assert "gender" in res.risk.clues
+
+
+def test_leak_check_never_cuts_a_token_in_half() -> None:
+    """Live app, 2026-12-30: a round 2 span from the end of one token to the start of the
+    next gave "ADDRESS_GOV_ID_6f576f_2818ae"."""
+    t = "Sector ADDRESS_3fe0a1 ADDRESS_2818ae, number"
+    a, b = t.index("3fe0a1"), t.index("_2818ae")
+    cut = Span(a, b, t[a:b], T.GOV_ID, 0.55, "ner")
+    assert filter_known(t, [cut], []) == []
+
+
+def test_leak_next_to_a_token_is_still_caught() -> None:
+    t = "Call PERSON_3fe0a1 Mehta today"
+    a = t.index("3fe0a1")
+    (left,) = filter_known(t, [Span(a, 24, t[a:24], T.PERSON, 0.8, "ner")], [])
+    assert (left.start, left.text) == (19, "Mehta")
+
+
+def test_money_is_not_an_id() -> None:
+    """Live app, 2026-12-30: "INR 2,499" became "INR 2,GOV_ID_bbf26c"."""
+    for t, piece in (
+        ("Amount INR 2,499. Thanks", "499"),
+        ("Paid Rs. 1,25,000 today", "25,000"),
+        ("Fee ₹2499 only", "2499"),
+    ):
+        a = t.index(piece)
+        assert fuse(t, [Span(a, a + len(piece), piece, T.GOV_ID, 0.59, "ner")], 0.35) == []
+
+
+def test_money_does_not_hide_a_number_after_it() -> None:
+    t = "Paid INR 500 to 9876543210"
+    s = Span(16, 26, "9876543210", T.PHONE, 0.9, "ner")
+    assert [x.text for x in fuse(t, [s], 0.5)] == ["9876543210"]
+
+
+def test_helpline_is_not_a_government_id() -> None:
+    """Live app, 2026-12-30: "1800 123 4567" was hidden as a government ID."""
+    t = "Helpline 1800 123 4567."
+    assert fuse(t, [Span(9, 22, "1800 123 4567", T.GOV_ID, 0.71, "ner")], 0.35) == []

@@ -74,9 +74,29 @@ def _timed(name: str, fn: Callable[[GraphState], dict[str, Any]]) -> Callable[..
     return node
 
 
+def _outside_placeholders(s: Span, placeholders: list[tuple[int, int]]) -> Span | None:
+    """Trim a span that starts or ends inside one of our tokens, so a token is never cut in
+    half. None when nothing but tokens and punctuation is left."""
+    a, b = s.start, s.end
+    for p, q in placeholders:
+        if p < a < q:
+            a = q
+        if p < b < q:
+            b = p
+    if (a, b) == (s.start, s.end):
+        return s
+    part = s.text[a - s.start : b - s.start] if a < b else ""
+    a += len(part) - len(part.lstrip())
+    part = part.strip()
+    if not any(c.isalnum() for c in part):
+        return None
+    return Span(a, a + len(part), part, s.pii_type, s.score, s.source)
+
+
 def filter_known(text: str, spans: list[Span], allowed_values: list[str]) -> list[Span]:
     """Drop spans that are our own placeholders or values we chose to leave visible."""
-    marks = [(m.start(), m.end()) for m in _PLACEHOLDER.finditer(text)]
+    placeholders = [(m.start(), m.end()) for m in _PLACEHOLDER.finditer(text)]
+    marks = list(placeholders)
     for v in {v for v in allowed_values if v.strip()}:
         # pieces of a value we chose to show ("30" inside "30-34") are not leaks
         marks += [(m.start(), m.end()) for m in re.finditer(re.escape(v), text)]
@@ -87,6 +107,10 @@ def filter_known(text: str, spans: list[Span], allowed_values: list[str]) -> lis
             continue
         if any(a < s.end and s.start < b for a, b in marks) and _PLACEHOLDER.search(s.text):
             continue
+        cut = _outside_placeholders(s, placeholders)
+        if cut is None:
+            continue
+        s = cut
         if s.text.lower() in ok or normalize(s.text, s.pii_type).lower() in ok:
             continue
         out.append(s)
